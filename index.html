@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name | What you do, in plain words</title>
+<meta name="description" content="Replace with one sentence on what you do and who it is for.">
+<meta property="og:title" content="Your Name | What you do">
+<meta property="og:description" content="Replace with one sentence on what you do and who it is for.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef3f1; --surface:#ffffff; --ink:#14213d; --muted:#4d5b73;
+  --line:#cfd9d5; --accent:#2f5bff; --accent-ink:#ffffff; --mark:#f2c94c;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1626; --surface:#16213a; --ink:#e8eefc; --muted:#a3b1cc;
+    --line:#2a3858; --accent:#7f9bff; --accent-ink:#0e1626;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+img{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:700;max-width:16ch}
+h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:700;max-width:20ch}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0}
+.lead{color:var(--muted);max-width:58ch;font-size:1.15rem}
+section{padding:88px 0}
+.btn{display:inline-block;padding:13px 22px;border-radius:10px;font-weight:500;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-1px)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+
+header.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font:700 1.25rem var(--display);text-decoration:none}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;color:var(--muted)}
+.nav ul a:hover{color:var(--ink)}
+@media(max-width:760px){.nav ul{display:none}}
+
+.hero{padding:96px 0 72px}
+.hero h1 mark{background:linear-gradient(transparent 62%,var(--mark) 62%);color:inherit}
+.hero .lead{margin:24px 0 32px}
+.proof{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);display:flex;gap:32px;flex-wrap:wrap}
+.proof b{display:block;font:700 1.9rem var(--display);color:var(--ink)}
+
+.head{display:grid;gap:14px;margin-bottom:44px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s;padding:0;list-style:none;margin:0}
+.steps li{counter-increment:s;border-top:3px solid var(--ink);padding-top:16px}
+.steps li::before{content:counter(s);display:block;font:700 2.2rem var(--display);color:var(--accent);margin-bottom:6px}
+.steps p{color:var(--muted);margin-top:8px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.features>div{padding:28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.features>div:nth-child(3n){border-right:0}
+.features>div:nth-last-child(-n+3){border-bottom:0}
+.features p{color:var(--muted);margin-top:8px}
+@media(max-width:860px){.features{grid-template-columns:1fr}.features>div{border-right:0!important;border-bottom:1px solid var(--line)!important}.features>div:last-child{border-bottom:0!important}}
+
+.work{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.work a{text-decoration:none;display:block}
+.thumb{aspect-ratio:4/3;border-radius:14px;margin-bottom:12px;border:1px solid var(--line)}
+.t1{background:linear-gradient(135deg,#2f5bff,#14213d)}
+.t2{background:linear-gradient(135deg,#f2c94c,#e07a5f)}
+.t3{background:linear-gradient(135deg,#1b9aaa,#06d6a0)}
+.t4{background:linear-gradient(135deg,#14213d,#6c7a96)}
+.t5{background:linear-gradient(135deg,#7f9bff,#f2c94c)}
+.t6{background:linear-gradient(135deg,#06d6a0,#14213d)}
+.work span{color:var(--muted);font-size:.95rem}
+@media(max-width:860px){.work{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.work{grid-template-columns:1fr}}
+
+.who{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+.who div{padding:20px 0;border-top:1px solid var(--line)}
+.who p{color:var(--muted)}
+@media(max-width:700px){.who{grid-template-columns:1fr}}
+
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+blockquote{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px}
+blockquote p{font:500 1.15rem/1.5 var(--display)}
+blockquote footer{margin-top:16px;color:var(--muted);font-size:.95rem}
+@media(max-width:760px){.quotes{grid-template-columns:1fr}}
+
+details{border-top:1px solid var(--line);padding:18px 0;max-width:780px}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:700 1.1rem var(--display);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{color:var(--muted);margin-top:10px;max-width:62ch}
+
+.cta{background:var(--ink);color:var(--bg);border-radius:24px;padding:56px 40px;display:grid;gap:20px}
+.cta .btn{border-color:var(--bg)}
+.cta .btn.primary{background:var(--mark);border-color:var(--mark);color:#14213d}
+.cta p{color:color-mix(in srgb,var(--bg) 78%,transparent)}
+footer.site{padding:40px 0 56px;color:var(--muted);border-top:1px solid var(--line);margin-top:88px}
+footer.site .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer.site ul{list-style:none;margin:0;padding:0;display:flex;gap:20px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">Your Name</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+    <a class="btn primary" href="mailto:you@example.com">Hire me</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1>I build <mark>[what you make]</mark> for [who you serve].</h1>
+    <p class="lead">One or two sentences on the problem you solve and the result people get. Replace this with your own words.</p>
+    <div class="row">
+      <a class="btn primary" href="#contact">Start a project</a>
+      <a class="btn" href="#work">See my work</a>
+    </div>
+    <div class="proof">
+      <div><b>50+</b>projects delivered</div>
+      <div><b>5 yrs</b>of experience</div>
+      <div><b>24 h</b>reply time</div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="head">
+      <h2>From first message to finished work.</h2>
+      <p class="lead">Four steps, same every time, so you always know what happens next.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Share the brief</h3><p>Tell me what you need, who it is for, and your deadline.</p></li>
+      <li><h3>Agree the plan</h3><p>I send scope, timeline, and price before any work starts.</p></li>
+      <li><h3>Review a draft</h3><p>You see progress early and request changes while they are cheap.</p></li>
+      <li><h3>Receive final files</h3><p>Delivered in the formats you need, ready to use.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <h2>Everything you need, handled in one place.</h2>
+      <p class="lead">The core things I do well. Swap in your own skills or services.</p>
+    </div>
+    <div class="features">
+      <div><h3>Service one</h3><p>Describe what it is and what the client gets from it.</p></div>
+      <div><h3>Service two</h3><p>Describe what it is and what the client gets from it.</p></div>
+      <div><h3>Service three</h3><p>Describe what it is and what the client gets from it.</p></div>
+      <div><h3>Tools I use</h3><p>List the software, languages, or equipment you work with.</p></div>
+      <div><h3>Fast turnaround</h3><p>Say how quickly you deliver and what affects the timeline.</p></div>
+      <div><h3>Clear handover</h3><p>Explain what people receive when the project ends.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>Selected work.</h2>
+      <p class="lead">Replace each coloured block with a screenshot, and link it to the project page or repo.</p>
+    </div>
+    <div class="work">
+      <a href="#"><div class="thumb t1" role="img" aria-label="Project one preview"></div><h3>Project one</h3><span>Type of work, year</span></a>
+      <a href="#"><div class="thumb t2" role="img" aria-label="Project two preview"></div><h3>Project two</h3><span>Type of work, year</span></a>
+      <a href="#"><div class="thumb t3" role="img" aria-label="Project three preview"></div><h3>Project three</h3><span>Type of work, year</span></a>
+      <a href="#"><div class="thumb t4" role="img" aria-label="Project four preview"></div><h3>Project four</h3><span>Type of work, year</span></a>
+      <a href="#"><div class="thumb t5" role="img" aria-label="Project five preview"></div><h3>Project five</h3><span>Type of work, year</span></a>
+      <a href="#"><div class="thumb t6" role="img" aria-label="Project six preview"></div><h3>Project six</h3><span>Type of work, year</span></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><h2>Who I work with.</h2></div>
+    <div class="who">
+      <div><h3>Small businesses</h3><p>What you do for them in one line.</p></div>
+      <div><h3>Startups</h3><p>What you do for them in one line.</p></div>
+      <div><h3>Agencies</h3><p>What you do for them in one line.</p></div>
+      <div><h3>Individuals</h3><p>What you do for them in one line.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><h2>What clients say.</h2></div>
+    <div class="quotes">
+      <blockquote><p>Add a real quote from a real client here, one or two sentences.</p><footer>Client name, role, company</footer></blockquote>
+      <blockquote><p>Add a second real quote here. Ask permission before you publish it.</p><footer>Client name, role, company</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="head"><h2>Questions, answered.</h2></div>
+    <details><summary>What do you do?</summary><p>Answer in two sentences.</p></details>
+    <details><summary>How much does it cost?</summary><p>Give a starting price or explain how you quote.</p></details>
+    <details><summary>How long does a project take?</summary><p>Give a typical range.</p></details>
+    <details><summary>How do we get started?</summary><p>Tell people to email you or use the button below.</p></details>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Have something in mind?</h2>
+      <p>Send a short note about your project. I reply within a day.</p>
+      <div class="row">
+        <a class="btn primary" href="mailto:you@example.com">Email me</a>
+        <a class="btn" href="https://github.com/your-username">View GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>&copy; 2026 Your Name. Based in Mumbai, India.</p>
+    <ul>
+      <li><a href="https://github.com/your-username">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/your-handle">LinkedIn</a></li>
+      <li><a href="https://www.instagram.com/your-handle">Instagram</a></li>
+      <li><a href="mailto:you@example.com">you@example.com</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
