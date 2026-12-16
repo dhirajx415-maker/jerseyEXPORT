@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36436957/README.md)
 # jerseyEXPORT
 
 A personal work website, hosted free on GitHub Pages.
@@ -7,7 +6,7 @@ A personal work website, hosted free on GitHub Pages.
 
 ## About
 
-Write two or three sentences here about what you do and who you work with.
+Custom jersey design with player names, numbers and sizes, delivered as print-ready files.
 
 ## What's inside
 
@@ -26,5 +25,5 @@ Write two or three sentences here about what you do and who you work with.
 
 ## Contact
 
-- Email: you@example.com
+- Phone: 7897803820 (WhatsApp)
 - GitHub: [@dhirajx415-maker](https://github.com/dhirajx415-maker)
